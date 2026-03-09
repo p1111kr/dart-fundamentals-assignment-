@@ -1,0 +1,52 @@
+Q1. What is the difference between a List<int> and a List<dynamic> in Dart?
+Why is it usually better to use a typed list like List<int>?
+  
+  Answer: a List<int> can only store integers while a List<dynamic> is more flexible
+it can store different types of values such as integers, strings, or other objects 
+which makes it unsafe if a mistake where to happen in the other hand the List<int> 
+if a wrong data type is added Dart will show an error immediately making it easy to find error.
+
+Q2. In your findMax() function, why is it important to initialize your 'running maximum'
+variable to the first element of the list rather than to 0 or to a very small number?
+What could go wrong with the other approaches?
+
+  Answwer: if we initialize our maxnumber to 0 and the list contain only negative number like 
+  for example -10, -22 automaticly our function will incorectly report the maxnumber is 0 the error here 
+  is since 0 is larger than every negative number in that list the code that we wrote "if (number [i] > max)
+  check will never be true also using an arbitrary small number is also risky for example if we take -1000 
+  as our small number thinking it would enough but if the list contains an even smaller number like -4000 the
+  result would be our small number is actually larger than the other number leading to false maximum again.
+
+Q3. Your calculateAverage() function calls calculateSum() internally. What software design principle 
+does this demonstrate, and why is reusing existing functions preferable to duplicating code?
+
+  answer: it demonstrate the not repeating your self principle Instead of writing a second for loop inside 
+  the average function to total the numbers we are pointing to logic that already exists. calculateSum() addes things up
+  and then calculateAverage() makes the final division by calling the sum function the average function 
+  doesn't need to know how to loop or accumulate it just trusts the sum function to give it the right total.
+  reusing code is better becouse it is easier to maintain if we find bug we only have to fix it in one place
+  also it is readable it makes our code much shorter and easier to read.
+
+Q4. Describe in plain English what the for-in loop syntax does in Dart.
+How is it different from a traditional for loop with an index? When would you prefer one over the other?
+
+  answer: a for-in loop is like us telling the computer to go through the entire pile of items we provide to it 
+  one by one and to do the specific action to each item until it reaches the end we dont tell it where to start
+  and where to stop.
+  it is prefered to use the for-in loop when we just need to look at every item in the list like calculating a sum or
+  finding a max. the traditional for loop is prefered when we need the inde for a specific reason like for example 
+  ("print every 2nd item" or "compare this item to the one next to it")
+
+Q5. If someone calls your findMax() function with an empty list, what happens? How could you modify the function to handle 
+that case safely?
+
+  answer: If we call the findMax() function with an empty list, the program will crash what exactly happens is 
+  in my current code the first line of the function is int max = numbers[0]; because an empty list has no index 0 
+  dart doesn't know what value to grab so This will triggers an unhandled exception causing the entire program 
+  to stop running. we can handle this error by adding a check at the very beginning to see if the list is empty 
+  we can change the return type to 
+                 int findMax(List<int> numbers) {
+                     if (numbers.isEmpty) {
+                       throw ArgumentError("Cannot find the maximum of an empty list.");
+                      }
+                    }

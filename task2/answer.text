@@ -1,0 +1,51 @@
+Q6. What is the difference between a synchronous function and an asynchronous
+function in Dart? In your Calculator class, why is divide() synchronous while
+computeAsync() is asynchronous?
+
+  answer: In dart the difference between these two types of functions comes down 
+  to blocking and waiting in synchronous Functions The program stops everything else 
+  and waits for the function to finish before moving to the next task but in 
+  asynchronous functions they allow the program to start a task while it processes 
+  and continue running other code in the meantime.
+  the reason why divide() is synchronous is becouse In my code divide() performs 
+  a simple mathematical calculation using local data that i already stored in the memory
+  in the other hand why computeAsync() is asynchronous is becouse even though the math 
+  inside is fast computeAsync() is designed to simulate a real-world delay by using 
+  await Future.delayed we are trying to mimick the behavior of a remote server 
+  If this were a real app it might be sending the numbers to a server in another country 
+  to get the answer which results the delay.
+
+Q7. Explain the purpose of the await keyword in Dart. What happens if you forget to use 
+await when calling an async function that returns a Future? What does your program print 
+instead of the result?
+
+  answer: The await keyword is essentially the hold button for our code it tells dart 
+  stop running the current function right here until this is finished then give me the 
+  actual value it was holding It ensures that our code doesnt try to use a result before
+  it actually exists but If we forget to use await the code doesnt wait for the 1.5-second delay
+  that we set to finish Instead it moves instantly to the next line of code because the calculation 
+  hasnt actually happened yet the function returns a placeholder rather than the answer.
+
+Q8. What is the purpose of the try-catch block in your displayResult() method? What would happen 
+if you removed it and then called displayResult(10, 0, 'divide')?
+
+  answer: The try-catch block in the displayResult() method acts as a safety net for our program 
+  its purpose is to intercept errors that occur during the asynchronous calculation and handle them
+  instead of letting the entire application crash it allows the program to print a user-friendly error message,
+  which in our case 'Cannot divide by zero.' but if we remove it the app will Crash because there is no 
+  catch to grab that error it would bubble up to the main program and terminate the execution.
+
+Q9. Why is it good design to have divide() throw an ArgumentError rather than simply returning 0 or printing 
+an error inside the divide() method itself? What principle of function design does this reflect?
+
+  answer: It is a better design to throw an error rather than letting the program proceed with a fake data 
+  it forces the calling code to acknowledge that something went wrong.
+ 
+Q10. What does the async keyword on main() allow you to do? Could this assignment have been written without 
+making main() async? Explain your answer.
+
+  answer: The async keyword on main() is like the green light that allows us to use the await keyword within 
+  the body of the programs entry point without it main() would be a standard synchronous function but dding it 
+  transforms main() so that it can handle future objects comfortably.
+  yes it could have been written without async main() how ever the code would look much mussier for us to read it 
+  as i mentioned before we use async main() method for its readablity and also for its error hamdling.
